@@ -47,6 +47,14 @@ app = FastAPI(
 )
 
 
+@app.get("/")
+def root():
+    return {
+        "name": "Study Buddy AI Tutor API",
+        "status": "running"
+    }
+
+
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
